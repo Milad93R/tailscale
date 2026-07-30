@@ -64,6 +64,13 @@ func TestMain(m *testing.M) {
 		envknob.Setenv("TS_SERIAL_TESTS", "true")
 	}
 	v := m.Run()
+	// Explicit rather than deferred: the os.Exit calls below skip defers.
+	if err := uninstallServiceForTestMain(); err != nil {
+		fmt.Fprintf(os.Stderr, "FAIL: %v\n", err)
+		if v == 0 {
+			v = 1
+		}
+	}
 	if v != 0 {
 		os.Exit(v)
 	}
