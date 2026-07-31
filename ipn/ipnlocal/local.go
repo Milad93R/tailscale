@@ -4795,6 +4795,7 @@ func (b *LocalBackend) SetCurrentUser(actor ipnauth.Actor) {
 	defer b.mu.Unlock()
 
 	var userIdentifier string
+	//lint:ignore SA4023 staticcheck 0.8.0-rc.1 wrongly thinks Go 1.27's cmp.Or never returns a nil interface
 	if user := cmp.Or(actor, b.currentUser); user != nil {
 		maybeUsername, _ := user.Username()
 		userIdentifier = cmp.Or(maybeUsername, string(user.UserID()))

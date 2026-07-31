@@ -113,6 +113,7 @@ func (b BinaryInfo) CopyTo(dir string) (BinaryInfo, error) {
 		// because b.Path is in the first test's TempDir, which may be
 		// cleaned up before later tests call CopyTo. The open FD keeps the
 		// inode alive after the path is deleted.
+		//lint:ignore SA4023 tryLinkat is a stub that always errors on non-Linux, but this case only runs on Linux
 		if err := tryLinkat(b.FD, ret.Path); err == nil {
 			return ret, nil
 		}

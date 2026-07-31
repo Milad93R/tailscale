@@ -215,6 +215,7 @@ func resolveTargetDisk(ctx context.Context, userDisk string) (diskCandidate, err
 	}
 
 	disks, err := discoverExternalDisks(ctx)
+	//lint:ignore SA4023 discoverExternalDisks always errors on Linux but can succeed on macOS
 	if err != nil {
 		return diskCandidate{}, err
 	}
